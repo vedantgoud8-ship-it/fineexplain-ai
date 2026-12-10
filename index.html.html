@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinExplain AI – Your Smart Financial Assistant</title>
+<meta name="claude:search" content="FinExplain AI is a financial education website for Indian users. It has an EMI calculator, a simple and compound interest calculator, a goal planner, an FD and RD calculator, a budget planner, a gold loan calculator, a loan prepayment calculator, a retirement planner, an emergency fund calculator, a credit score guide, a credit card charges guide with a sample bill, and an AI chatbot that explains banking terms. It uses sample data only. Looks like a blue, white and green fintech dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fb;--card:#fff;--ink:#12233d;--mute:#53647c;--line:#d9e4ee;--blue:#1d5fd8;--blue2:#14459f;--lilac:#e2f4ea;--lilac2:#2a9d68;--ok:#13804f;--warn:#b4530a;--onblue:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1626;--card:#122238;--ink:#e8f0fb;--mute:#9db0c8;--line:#233a56;--blue:#6ea3ff;--blue2:#a9c8ff;--lilac:#13332b;--lilac2:#4fd197;--ok:#4fd197;--warn:#f0a35c;--onblue:#0b1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1626;--card:#122238;--ink:#e8f0fb;--mute:#9db0c8;--line:#233a56;--blue:#6ea3ff;--blue2:#a9c8ff;--lilac:#13332b;--lilac2:#4fd197;--ok:#4fd197;--warn:#f0a35c;--onblue:#0b1626;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}h2{font-size:1.9rem;font-weight:800}h3{font-size:1.15rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{font-weight:800;font-size:1.25rem;color:var(--blue);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{padding:7px 12px;border-radius:99px;color:var(--mute);text-decoration:none;white-space:nowrap;font-weight:600;font-size:.95rem}
+nav a.on{background:var(--lilac);color:var(--blue2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lilac2);outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+section[data-p]{display:none}section.show{display:block;animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){section.show{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+.lead{color:var(--mute);max-width:62ch}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{padding:0;accent-color:var(--blue)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:var(--onblue);cursor:pointer;transition:filter .15s}button:hover{filter:brightness(1.1)}
+button.ghost{background:var(--lilac);color:var(--blue2)}
+header button{padding:7px 12px}.scroll.tall{max-height:260px;overflow-y:auto}
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:center;padding:12px 0 28px}
+.big{font:800 2.6rem "Bricolage Grotesque",sans-serif;color:var(--blue)}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stat b{font-variant-numeric:tabular-nums}
+.note{background:var(--lilac);border-radius:12px;padding:12px 14px;color:var(--ink);margin-top:14px}
+.tag{display:inline-block;background:var(--lilac);color:var(--blue2);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:600}
+.feat a{color:inherit;text-decoration:none;display:block}.feat>div{display:flex}.feat a{flex:1}.card{transition:border-color .15s,transform .15s}.feat .card:hover{border-color:var(--lilac2);transform:translateY(-2px)}
+.bar{height:12px;border-radius:9px;background:var(--lilac);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+#log{height:min(52vh,460px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--blue);color:var(--onblue)}
+.m.b{align-self:flex-start;background:var(--lilac)}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:18px 20px;text-align:center;color:var(--mute);font-size:.9rem}
+svg text{fill:var(--mute);font:12px "Source Sans 3",sans-serif}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home">FinExplain AI</a>
+<nav id="nav"><a href="#home">Dashboard</a><a href="#sip">SIP</a><a href="#goal">Goal</a><a href="#fd">Deposits</a><a href="#budget">Budget</a><a href="#gold">Gold loan</a><a href="#prepay">Prepay</a><a href="#retire">Retirement</a><a href="#safety">Emergency fund</a><a href="#emi">EMI</a><a href="#interest">Interest</a><a href="#credit">Credit score</a><a href="#cards">Card charges</a><a href="#chat">Ask AI</a><a href="#about">About</a></nav><button class="ghost" id="th" type="button" aria-label="Switch light or dark mode">Theme</button></header>
+<main>
+
+<section data-p="home">
+<div class="hero"><div><span class="tag">Sample data only · no sign-up</span>
+<h1>Welcome to FinExplain AI</h1>
+<p class="lead">Calculate loans, SIPs and interest, learn how credit scores and card charges work, and ask the AI assistant anything about everyday money in India. Simple words, rupee examples, sample data only.</p>
+<div class="row"><button onclick="location.hash='chat'">Ask the AI</button><button class="ghost" onclick="location.hash='sip'">Open SIP calculator</button></div></div>
+<div class="card"><h3>Quick EMI check</h3>
+<label for="hAm">Loan amount: <b id="hA">₹5,00,000</b></label><input type="range" id="hAm" min="100000" max="5000000" step="50000" value="500000">
+<label for="hRt">Interest rate: <b id="hR">9%</b> a year</label><input type="range" id="hRt" min="5" max="24" step="0.5" value="9">
+<label for="hYr">Years: <b id="hY">5</b></label><input type="range" id="hYr" min="1" max="30" value="5">
+<div class="big" id="hE" aria-live="polite"></div><div class="lead">per month (sample)</div><p style="margin:12px 0 0"><a href="#emi" style="color:var(--blue);font-weight:600">Open full EMI calculator →</a></p></div></div>
+<div class="grid feat">
+<div><a href="#sip" class="card"><h3>SIP calculator</h3><p class="lead">Monthly and step-up SIP, year-wise growth and duration comparison.</p></a></div>
+<div><a href="#goal" class="card"><h3>Goal planner</h3><p class="lead">Find the monthly SIP needed for a goal, after inflation.</p></a></div>
+<div><a href="#fd" class="card"><h3>FD and RD calculator</h3><p class="lead">See what a deposit could be worth at maturity.</p></a></div>
+<div><a href="#budget" class="card"><h3>Budget planner</h3><p class="lead">Check your spending against the 50/30/20 guide.</p></a></div>
+<div><a href="#gold" class="card"><h3>Gold loan calculator</h3><p class="lead">Loan value, EMI and interest on your gold.</p></a></div>
+<div><a href="#prepay" class="card"><h3>Loan prepayment</h3><p class="lead">See the interest you save by paying extra.</p></a></div>
+<div><a href="#retire" class="card"><h3>Retirement planner</h3><p class="lead">Corpus and monthly SIP needed to retire.</p></a></div>
+<div><a href="#safety" class="card"><h3>Emergency fund</h3><p class="lead">How much to keep aside and how long it takes.</p></a></div>
+<div><a href="#chat" class="card"><h3>Personal finance AI</h3><p class="lead">Ask about savings, loans, investing, budgets, UPI, GST and more.</p></a></div>
+<div><a href="#emi" class="card"><h3>EMI calculator</h3><p class="lead">Monthly EMI, total interest and a repayment chart.</p></a></div>
+<div><a href="#interest" class="card"><h3>Interest calculator</h3><p class="lead">Simple vs compound interest, side by side.</p></a></div>
+<div><a href="#credit" class="card"><h3>Credit score guide</h3><p class="lead">What moves your score and how to improve it.</p></a></div>
+<div><a href="#cards" class="card"><h3>Card charges guide</h3><p class="lead">Fees, minimum due and a sample bill.</p></a></div></div>
+</section>
+
+<section data-p="sip"><h2>SIP calculator</h2><p class="lead">A SIP invests a fixed amount every month. Choose a monthly or step-up plan and see how it could grow under an assumed return.</p>
+<p class="note"><b>Important:</b> SIP returns are market-linked estimates, not guaranteed. The return you enter is only an assumption; real returns can be higher, lower or negative. This is education, not a recommendation of any investment.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="sK">Plan type</label><select id="sK"><option value="m">Monthly SIP (same amount)</option><option value="up">Step-up SIP (raise amount yearly)</option></select>
+<label for="sM">Monthly investment (₹)</label><input id="sM" type="number" min="100" value="5000">
+<label for="sR">Expected return (% per year, assumption)</label><input id="sR" type="number" min="0" max="30" step="0.1" value="12">
+<label for="sY">Duration (years)</label><input id="sY" type="number" min="1" max="40" value="10">
+<div id="stW" hidden><label for="sS">Yearly step-up (%)</label><input id="sS" type="number" min="0" max="50" value="10"></div>
+<div class="note" id="sE" hidden></div></div>
+<div class="card"><div class="stat"><span>Total invested</span><b id="sInv"></b></div><div class="stat"><span>Estimated returns</span><b id="sRet"></b></div>
+<div class="stat"><span>Estimated final value</span><b id="sFin" class="big" style="font-size:1.8rem"></b></div>
+<svg id="sC" viewBox="0 0 320 170" width="100%" role="img" aria-label="SIP growth chart"></svg>
+<label for="sSl">Slide to explore a year</label><input id="sSl" type="range" min="1" max="10" value="10"><div id="sRd" class="lead" aria-live="polite"></div></div></div>
+<div class="two" style="margin-top:16px"><div class="card"><h3>Year-wise growth</h3><div class="scroll tall"><table><thead><tr><th>Year</th><th>Invested</th><th>Returns</th><th>Value</th></tr></thead><tbody id="sTb"></tbody></table></div></div>
+<div class="card"><h3>Compare durations</h3><p class="lead">Same amount and return, different time.</p><div class="scroll"><table><thead><tr><th>Time</th><th>Invested</th><th>Value</th><th><span style="position:absolute;left:-9999px">Comparison bar</span></th></tr></thead><tbody id="sCm"></tbody></table></div></div></div></section>
+
+<section data-p="goal"><h2>Goal planner</h2><p class="lead">Find the monthly SIP needed to reach a goal, after allowing for inflation. Everything here is an estimate based on your assumptions.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="gT">Goal cost today (₹)</label><input id="gT" type="number" min="1000" value="1000000">
+<label for="gY">Years to goal</label><input id="gY" type="number" min="1" max="40" value="10">
+<label for="gI">Inflation (% per year, assumption)</label><input id="gI" type="number" min="0" max="15" step="0.1" value="6">
+<label for="gR">Expected return (% per year, assumption)</label><input id="gR" type="number" min="0" max="30" step="0.1" value="12">
+<div class="note" id="gE" hidden></div></div>
+<div class="card"><div class="stat"><span>Goal cost in the future</span><b id="gF"></b></div><div class="stat"><span>Monthly SIP needed</span><b id="gM" class="big" style="font-size:1.8rem"></b></div>
+<div class="stat"><span>Total you invest</span><b id="gV"></b></div><div class="stat"><span>Estimated growth</span><b id="gG"></b></div><p class="note" id="gL"></p></div></div></section>
+
+<section data-p="fd"><h2>FD and RD calculator</h2><p class="lead">A Fixed Deposit locks a lump sum for a set time. A Recurring Deposit saves a fixed amount every month. Both pay a known rate, so risk is low.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="fK">Deposit type</label><select id="fK"><option value="fd">Fixed Deposit (lump sum)</option><option value="rd">Recurring Deposit (monthly)</option></select>
+<label for="fA" id="fAl">Deposit amount (₹)</label><input id="fA" type="number" min="100" value="100000">
+<label for="fR">Interest rate (% per year)</label><input id="fR" type="number" min="0" max="15" step="0.1" value="7">
+<label for="fY">Duration (years)</label><input id="fY" type="number" min="1" max="30" value="5">
+<div class="note" id="fE" hidden></div></div>
+<div class="card"><div class="stat"><span>You deposit</span><b id="fI"></b></div><div class="stat"><span>Interest earned</span><b id="fG"></b></div>
+<div class="stat"><span>Maturity amount</span><b id="fM" class="big" style="font-size:1.8rem"></b></div>
+<p class="note">Sample rate with quarterly compounding, as many banks use. Real rates, tax (TDS) and early-withdrawal penalties differ by bank, so check yours. Interest is taxable.</p></div></div></section>
+
+<section data-p="budget"><h2>Budget planner</h2><p class="lead">The 50/30/20 guide suggests about 50% of income for needs, 30% for wants and 20% for savings and debt repayment. Enter your monthly figures to compare. Nothing is saved.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="gbI">Monthly income (₹)</label><input id="gbI" type="number" min="0" value="40000">
+<label for="gbN">Needs: rent, food, bills, EMIs (₹)</label><input id="gbN" type="number" min="0" value="20000">
+<label for="gbW">Wants: eating out, shopping, trips (₹)</label><input id="gbW" type="number" min="0" value="12000">
+<div class="note" id="gbE" hidden></div></div>
+<div class="card" id="gbO"></div></div></section>
+
+<section data-p="gold"><h2>Gold loan calculator</h2><p class="lead">A gold loan lends you a share of your gold’s value, called the loan-to-value (LTV) ratio. Enter sample figures to see the loan limit and repayment.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="lW">Gold weight (grams)</label><input id="lW" type="number" value="50" min="1">
+<label for="lPu">Purity</label><select id="lPu"><option value="24">24 carat</option><option value="22" selected>22 carat</option><option value="18">18 carat</option></select>
+<label for="lPr">Gold price per gram, 24 carat (₹, enter today’s rate)</label><input id="lPr" type="number" value="7000" min="1">
+<label for="lL">Loan-to-value (%)</label><input id="lL" type="number" value="75" min="1" max="90">
+<label for="lA">Loan you want (₹)</label><input id="lA" type="number" value="200000" min="1000">
+<label for="lR">Interest rate (% per year)</label><input id="lR" type="number" value="10" min="0" max="36" step="0.1">
+<label for="lM">Duration (months)</label><input id="lM" type="number" value="12" min="1" max="60">
+<div class="note" id="lE" hidden></div></div>
+<div class="card"><div class="stat"><span>Value of your gold</span><b id="lV"></b></div><div class="stat"><span>Maximum loan</span><b id="lMx"></b></div>
+<div class="stat"><span>Monthly EMI</span><b id="lEm" class="big" style="font-size:1.8rem"></b></div><div class="stat"><span>Total interest (EMI plan)</span><b id="lTi"></b></div>
+<div class="stat"><span>Interest-only payment a month</span><b id="lIo"></b></div><div class="stat"><span>Total interest (interest-only, pay principal at end)</span><b id="lBt"></b></div>
+<p class="note" id="lN"></p></div></div>
+<p class="lead" style="margin-top:12px;font-size:.9rem">Sample figures only. LTV limits, processing fees and repayment options differ by lender and loan size. If the gold price falls, the lender may ask you to pay more or may sell the gold, so check your lender’s terms.</p></section>
+
+<section data-p="prepay"><h2>Loan prepayment calculator</h2><p class="lead">Pay a lump sum early and keep the same EMI: the loan ends sooner and you pay less interest.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="pP">Loan amount (₹)</label><input id="pP" type="number" value="2000000" min="1000"><label for="pR">Interest rate (% per year)</label><input id="pR" type="number" value="9" min="0" max="30" step="0.1"><label for="pY">Loan duration (years)</label><input id="pY" type="number" value="20" min="1" max="30">
+<label for="pX">Extra lump sum to pay (₹)</label><input id="pX" type="number" value="200000" min="0"><label for="pK">Pay it after month number</label><input id="pK" type="number" value="24" min="1">
+<div class="note" id="pErr" hidden></div></div>
+<div class="card"><div class="stat"><span>Your EMI (unchanged)</span><b id="pEm"></b></div><div class="stat"><span>Interest without prepaying</span><b id="pA"></b></div>
+<div class="stat"><span>Interest with prepaying</span><b id="pB"></b></div><div class="stat"><span>Interest you save</span><b id="pS" class="big" style="font-size:1.8rem"></b></div>
+<div class="stat"><span>Loan ends earlier by</span><b id="pT"></b></div><p class="note">Check your lender for prepayment charges, which depend on the loan type, and for whether you can choose a lower EMI instead.</p></div></div></section>
+
+<section data-p="retire"><h2>Retirement planner</h2><p class="lead">Estimate the savings pot you may need at retirement and the monthly SIP to build it, after allowing for inflation. Assumptions drive everything here, so try a few.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="rA">Your age now</label><input id="rA" type="number" value="30" min="18" max="70"><label for="rT">Retirement age</label><input id="rT" type="number" value="60" min="19" max="75"><label for="rL">Plan until age</label><input id="rL" type="number" value="85" min="20" max="110">
+<label for="rE">Monthly expenses today (₹)</label><input id="rE" type="number" value="40000" min="1000"><label for="rI">Inflation (% per year, assumption)</label><input id="rI" type="number" value="6" min="0" max="15" step="0.1">
+<label for="rR">Return before retirement (% per year, assumption)</label><input id="rR" type="number" value="12" min="0" max="30" step="0.1"><label for="rP">Return after retirement (% per year, assumption)</label><input id="rP" type="number" value="7" min="0" max="20" step="0.1">
+<div class="note" id="rErr" hidden></div></div>
+<div class="card"><div class="stat"><span>Monthly expense at retirement</span><b id="rF"></b></div><div class="stat"><span>Savings pot needed</span><b id="rC"></b></div>
+<div class="stat"><span>Monthly SIP needed now</span><b id="rM" class="big" style="font-size:1.8rem"></b></div><div class="stat"><span>Total you invest</span><b id="rV"></b></div>
+<p class="note">A simple model: it assumes steady returns and no pension or other income. Market returns are not guaranteed. Education only, not personal advice.</p></div></div></section>
+
+<section data-p="safety"><h2>Emergency fund calculator</h2><p class="lead">An emergency fund covers essentials if income stops. A common guide is 3 to 6 months of essential spending.</p>
+<div class="two" style="margin-top:16px"><div class="card">
+<label for="mX">Essential spending a month (₹)</label><input id="mX" type="number" value="25000" min="1">
+<label for="mM">Months to cover</label><select id="mM"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
+<label for="mS">Already saved (₹)</label><input id="mS" type="number" value="30000" min="0"><label for="mP">You can save each month (₹)</label><input id="mP" type="number" value="5000" min="0">
+<div class="note" id="mErr" hidden></div></div>
+<div class="card"><div class="stat"><span>Target fund</span><b id="mT"></b></div><div class="stat"><span>Still to save</span><b id="mG"></b></div>
+<div class="stat"><span>Time to reach it</span><b id="mW" class="big" style="font-size:1.8rem"></b></div><div class="bar" style="margin-top:12px"><i id="mBar"></i></div>
+<p class="note">Keep it where you can reach it quickly, such as a savings account, and separate from investments.</p></div></div></section>
+
+<section data-p="emi"><h2>EMI calculator</h2><p class="lead">Enter sample loan details. Nothing is saved or sent anywhere.</p>
+<div class="two"><div class="card">
+<label for="eP">Loan amount (₹)</label><input id="eP" type="number" min="1000" value="500000">
+<label for="eR">Interest rate (% per year)</label><input id="eR" type="number" min="0" step="0.1" value="9">
+<label for="eT">Duration</label><div class="row"><input id="eT" type="number" min="1" value="5"><select id="eU" style="max-width:120px"><option value="12">Years</option><option value="1">Months</option></select></div>
+<div class="note" id="eErr" hidden></div></div>
+<div class="card"><div class="stat"><span>Monthly EMI</span><b id="eE" class="big" style="font-size:1.8rem"></b></div>
+<div class="stat"><span>Total interest</span><b id="eI"></b></div><div class="stat"><span>Total repayment</span><b id="eTot"></b></div>
+<div style="display:flex;gap:16px;align-items:center;margin-top:14px"><svg id="eD" width="130" height="130" viewBox="0 0 36 36" role="img" aria-label="Principal versus interest"></svg><div id="eLg"></div></div></div></div>
+<div class="card" style="margin-top:16px"><h3>How the EMI is worked out</h3><div id="eX" class="lead"></div></div>
+<div class="card" style="margin-top:16px"><h3>Year-wise payment schedule</h3><div class="scroll tall"><table><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance left</th></tr></thead><tbody id="eSch"></tbody></table></div></div></section>
+
+<section data-p="interest"><h2>Interest calculator</h2><p class="lead">See how the same money grows under simple and compound interest.</p>
+<div class="two"><div class="card">
+<label for="iP">Principal (₹)</label><input id="iP" type="number" min="1" value="100000">
+<label for="iR">Interest rate (% per year)</label><input id="iR" type="number" min="0" step="0.1" value="8">
+<label for="iT">Time (years)</label><input id="iT" type="number" min="1" max="40" value="10">
+<label for="iF">Compounded</label><select id="iF"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option></select></div>
+<div class="card"><div class="stat"><span>Simple interest</span><b id="sI"></b></div><div class="stat"><span>Compound interest</span><b id="cI"></b></div>
+<div class="stat"><span>Final amount (compound)</span><b id="cA"></b></div>
+<div class="scroll"><svg id="iC" viewBox="0 0 320 170" width="100%" role="img" aria-label="Growth of simple and compound interest"></svg></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Simple vs compound</h3><div id="iX" class="lead"></div></div></section>
+
+<section data-p="credit"><h2>Credit score guide</h2>
+<p class="lead">A credit score in India is a 3-digit number, usually 300 to 900, that tells lenders how reliably you have repaid borrowed money. Higher is better; 750 and above is generally seen as good.</p>
+<div class="two"><div class="card"><h3>What affects it (approximate)</h3>
+<p class="lead">Bureaus do not publish exact weights, so treat these as a guide.</p>
+<div id="fac"></div></div>
+<div class="card"><h3>Try: card utilisation</h3><p class="lead">Utilisation is how much of your limit you use. Sample card limit: ₹1,00,000.</p>
+<label for="uS">Balance used: <b id="uB">₹30,000</b></label><input type="range" id="uS" min="0" max="100000" step="1000" value="30000">
+<div class="bar" style="margin-top:10px"><i id="uBar"></i></div><p id="uT" class="note"></p></div></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Good habits</h3><p>Pay every bill on or before the due date. Set auto-reminders. Keep card use under about 30% of the limit. Keep old accounts open when they cost nothing.</p></div>
+<div class="card"><h3>Improving your profile</h3><p>Clear overdue amounts first. Avoid applying for many loans or cards in a short time. Check your own report once a year, free, from the bureaus, and dispute errors.</p></div>
+<div class="card"><h3>How it works in India</h3><p>Credit bureaus collect repayment data from banks and lenders and turn it into a score, usually 300 to 900. Lenders use it with your income to decide approval and interest rate. You can ask a bureau for your own report; never share it or any ID numbers in chats.</p></div>
+<div class="card"><h3>Common mistakes</h3><p>Paying late. Paying only the minimum. Using most of your card limit. Applying for many loans at once. Closing your oldest card. Never checking your report for errors.</p></div>
+<div class="card"><h3>Example</h3><p>Asha pays her ₹20,000 card bill in full each month and uses ₹25,000 of a ₹1,00,000 limit. Ravi pays only the minimum and uses ₹90,000. Asha’s habits support a higher score.</p></div></div></section>
+
+<section data-p="cards"><h2>Credit card charges guide</h2>
+<div class="grid">
+<div class="card"><h3>Annual fee</h3><p>A yearly charge for holding the card, often waived if you spend a set amount. Sample: ₹1,000 + 18% GST = ₹1,180.</p></div>
+<div class="card"><h3>Late payment charge</h3><p>A fee if you do not pay at least the minimum due by the due date. It usually depends on how much you owe. Sample: ₹500.</p></div>
+<div class="card"><h3>Interest charges</h3><p>Charged when you do not pay the full bill. Often 3% to 3.5% a month (36% to 42% a year), counted from the purchase date, so revolving a balance is costly.</p></div>
+<div class="card"><h3>Joining fee</h3><p>A one-time charge when you get a card, sometimes returned as reward points. Compare it with the annual fee.</p></div>
+<div class="card"><h3>Cash withdrawal charge</h3><p>Taking cash on a card costs a fee (sample: 2.5%, minimum ₹500) and interest starts from day one with no interest-free period.</p></div>
+<div class="card"><h3>GST on charges</h3><p>18% (sample) is added on fees and interest, not on your purchases. A ₹500 fee becomes ₹590.</p></div>
+<div class="card"><h3>Minimum due</h3><p>The smallest payment that avoids a late fee, often about 5% of the bill. Paying only this keeps you in debt and interest keeps building.</p></div></div>
+<h3 style="margin-top:24px">Sample bill simulator</h3>
+<div class="two"><div class="card">
+<label for="bT">Total bill (₹)</label><input id="bT" type="number" min="0" value="20000">
+<label for="bP">You pay (₹)</label><input id="bP" type="number" min="0" value="1000">
+<label for="bI">Interest per month (%)</label><input id="bI" type="number" step="0.1" value="3.5">
+<label for="bL">Late fee (₹)</label><input id="bL" type="number" value="500">
+<label for="bC">Cash withdrawn this month (₹)</label><input id="bC" type="number" min="0" value="0"></div>
+<div class="card"><div class="stat"><span>Minimum due (5%, min ₹200)</span><b id="bM"></b></div><div class="stat"><span>Unpaid balance</span><b id="bU"></b></div>
+<div class="stat"><span>Interest next month</span><b id="bX"></b></div><div class="stat"><span>Late fee</span><b id="bF"></b></div>
+<div class="stat"><span>Cash withdrawal fee (2.5%, min ₹500)</span><b id="bC2"></b></div><div class="stat"><span>GST 18% on interest and fees</span><b id="bG"></b></div><div class="stat"><span>Next bill adds</span><b id="bN" style="color:var(--warn)"></b></div>
+<p class="note" id="bMsg"></p></div></div></section>
+
+<section data-p="chat"><h2>AI chatbot</h2><p class="lead">Ask about savings, loans, investing, budgeting, cards and Indian finance basics. I can also do quick calculations. Please do not type personal details.</p>
+<div class="card"><div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="row" id="cf"><input id="ci" placeholder="e.g. If I invest ₹1,000 monthly for 5 years…" aria-label="Your question" autocomplete="off" maxlength="300"><button>Send</button></form>
+<p class="lead" style="font-size:.9rem;margin:8px 0 0" id="eh"></p><button class="ghost" type="button" id="clr" style="margin-top:8px">Clear chat</button></div></section>
+
+<section data-p="about"><h2>About FinExplain AI</h2>
+<div class="grid"><div class="card"><h3>Our goal</h3><p>Make money topics understandable for ordinary people in India, using short answers, worked examples and calculators.</p></div>
+<div class="card"><h3>Privacy first</h3><p>We never ask for or store Aadhaar, PAN, bank or card numbers, CVV, OTPs or credit reports. Every figure here is sample data and the site shows no live banking information.</p></div>
+<div class="card"><h3>How the AI works</h3><p>The chatbot answers from a built-in knowledge base and can use a Gemini-powered Python backend. When it is unsure, it hands you to human support.</p></div></div></section>
+</main>
+<footer>FinExplain AI provides financial education, not personalised financial advice. Examples use sample data. Market-linked returns are estimates, not guarantees. Speak to a qualified adviser or your bank before making decisions.</footer>
+
+<script>
+const $=i=>document.getElementById(i),inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),num=i=>parseFloat($(i).value)||0;
+function emi(P,r,n){const m=r/1200;return m?P*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1):P/n}
+function route(){const h=(location.hash||"#home").slice(1);const ok=document.querySelector(`[data-p="${h}"]`)?h:"home";
+document.querySelectorAll("section[data-p]").forEach(s=>s.classList.toggle("show",s.dataset.p===ok));
+document.querySelectorAll("#nav a").forEach(a=>{const on=a.getAttribute("href")==="#"+ok;a.classList.toggle("on",on);if(on){a.setAttribute("aria-current","page");a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});scrollTo(0,0)}
+addEventListener("hashchange",route);
+function home(){const P=+$("hAm").value,R=+$("hRt").value,Y=+$("hYr").value;$("hA").textContent=inr(P);$("hR").textContent=R+"%";$("hY").textContent=Y;$("hE").textContent=inr(emi(P,R,Y*12))}
+["hAm","hRt","hYr"].forEach(i=>$(i).oninput=home);
+function donut(P,I){const p=P/(P+I)*100;$("eD").innerHTML=`<circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--lilac2)" stroke-width="5"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--blue)" stroke-width="5" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 18 18)"/>`;
+$("eLg").innerHTML=`<div><b style="color:var(--blue)">■</b> Principal ${p.toFixed(0)}%</div><div><b style="color:var(--lilac2)">■</b> Interest ${(100-p).toFixed(0)}%</div>`}
+function calcEmi(){const P=num("eP"),R=num("eR"),n=Math.round(num("eT")*(+$("eU").value)),e=$("eErr");
+if(P<=0||n<=0||R<0||n>600){e.hidden=false;e.textContent="Enter a loan above ₹0, a rate of 0 or more, and a duration up to 50 years.";["eE","eI","eTot"].forEach(i=>$(i).textContent="–");$("eD").innerHTML="";$("eLg").innerHTML="";$("eX").textContent="";$("eSch").innerHTML="";return}e.hidden=true;
+const E=emi(P,R,n),T=E*n,I=T-P;$("eE").textContent=inr(E);$("eI").textContent=inr(I);$("eTot").textContent=inr(T);donut(P,I);{let bal=P;const m=R/1200,rows=[];for(let y=1;y<=Math.ceil(n/12);y++){let pp=0,ip=0;for(let k=0;k<12&&(y-1)*12+k<n;k++){const i=bal*m,q=E-i;ip+=i;pp+=q;bal-=q}rows.push(`<tr><td>${y}</td><td>${inr(pp)}</td><td>${inr(ip)}</td><td>${inr(Math.max(0,bal))}</td></tr>`)}$("eSch").innerHTML=rows.join("")}
+$("eX").innerHTML=`<p>Formula: <b>EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1)</b></p><p>P is the loan (${inr(P)}). r is the monthly rate: ${R}% ÷ 12 ÷ 100 = ${(R/1200).toFixed(5)}. n is the number of months: ${n}.</p><p>Each month you pay ${inr(E)}. Early payments are mostly interest; later ones mostly repay the loan. Over ${n} months you pay ${inr(T)}, which is ${inr(I)} more than you borrowed.</p>`}
+["eP","eR","eT","eU"].forEach(i=>$(i).oninput=calcEmi);
+function calcInt(){const P=num("iP"),R=num("iR"),T=Math.min(40,Math.max(1,Math.round(num("iT")))),f=+$("iF").value;
+const SI=P*R*T/100,A=P*Math.pow(1+R/100/f,f*T),CI=A-P;$("sI").textContent=inr(SI);$("cI").textContent=inr(CI);$("cA").textContent=inr(A);
+const pts=[];for(let y=0;y<=T;y++)pts.push([y,P+P*R*y/100,P*Math.pow(1+R/100/f,f*y)]);const mx=Math.max(...pts.map(p=>p[2]),1),X=y=>30+y/T*280,Y=v=>150-v/mx*130;
+const ln=k=>pts.map(p=>X(p[0])+","+Y(p[k])).join(" ");
+$("iC").innerHTML=`<polyline fill="none" stroke="var(--lilac2)" stroke-width="3" points="${ln(1)}"/><polyline fill="none" stroke="var(--blue)" stroke-width="3" points="${ln(2)}"/><text x="30" y="166">Year 0</text><text x="270" y="166">Year ${T}</text><text x="34" y="14">${inr(mx)}</text><text x="190" y="14" style="fill:var(--blue)">Compound</text><text x="250" y="14" style="fill:var(--lilac2)">Simple</text>`;
+$("iX").innerHTML=`<p><b>Simple</b> interest is earned only on the original ${inr(P)}: ${inr(P)} × ${R}% × ${T} years = ${inr(SI)}.</p><p><b>Compound</b> interest is earned on the amount plus the interest already added, so it grows faster. Here it adds ${inr(CI-SI)} more than simple interest. Loans and savings accounts usually compound; some short loans use simple interest.</p>`}
+["iP","iR","iT","iF"].forEach(i=>$(i).oninput=calcInt);
+const F=[["Payment history",35,"Paying on time, every time"],["Credit utilisation",30,"How much of your limit you use"],["Length of credit history",15,"Age of your accounts"],["Credit mix",10,"Cards and loans together"],["New credit enquiries",10,"Many applications in a short time"]];
+$("fac").innerHTML=F.map(f=>`<div style="margin:10px 0"><div class="stat" style="border:0;padding:0"><span><b>${f[0]}</b> · ${f[2]}</span><b>~${f[1]}%</b></div><div class="bar"><i style="width:${f[1]*2.5}%"></i></div></div>`).join("");
+$("uS").oninput=()=>{const b=+$("uS").value,u=b/1000;$("uB").textContent=inr(b);$("uBar").style.width=u+"%";$("uBar").style.background=u<=30?"var(--ok)":u<=60?"var(--warn)":"#d14343";$("uT").textContent=`Utilisation: ${u.toFixed(0)}%. `+(u<=30?"This is in the healthy range (under about 30%).":u<=60?"This is getting high. Try paying part of the balance before the statement date.":"This is high and can pull your score down. Pay down the balance if you can.")};$("uS").oninput();
+function bill(){const T=num("bT"),P=num("bP"),r=num("bI"),L=num("bL"),min=Math.max(200,T*.05),un=Math.max(0,T-P),C=num("bC"),it=(P>=T?0:un*r/100)+C*r/100,late=P<Math.min(min,T)?L:0,cf=C>0?Math.max(500,C*.025):0,g=(it+late+cf)*.18;
+$("bM").textContent=inr(Math.min(min,T));$("bU").textContent=inr(un);$("bX").textContent=inr(it);$("bF").textContent=inr(late);$("bG").textContent=inr(g);$("bC2").textContent=inr(cf);$("bN").textContent=inr(it+late+cf+g);
+$("bMsg").textContent=P>=T?(C>0?"Bill paid in full. Cash withdrawals still cost a fee and interest from day one.":"Paid in full: no interest in this simple model."):P<Math.min(min,T)?"Below the minimum due: a late fee applies and interest builds on the unpaid balance.":"Minimum paid: no late fee, but interest builds on the unpaid balance. Paying the full bill avoids it."}
+["bT","bP","bI","bL","bC"].forEach(i=>$(i).oninput=bill);
+
+const sipSim=(m,R,Y,st)=>{const i=R/1200,rows=[];let b=0,v=0,a=m;for(let y=1;y<=Y;y++){for(let k=0;k<12;k++){b=(b+a)*(1+i);v+=a}rows.push([y,v,b]);a*=1+st/100}return rows};
+let sRows=[],sLast=0;
+function sMark(){const y=+$("sSl").value,r=sRows[y-1];if(!r)return;const mx=sRows[sRows.length-1][2]||1,x=30+y/sRows.length*280;
+$("sMk").innerHTML=`<line x1="${x}" x2="${x}" y1="12" y2="150" stroke="var(--mute)" stroke-dasharray="3"/><circle cx="${x}" cy="${150-r[2]/mx*130}" r="4" fill="var(--blue)"/>`;
+$("sRd").textContent=`Year ${y}: invested ${inr(r[1])}, estimated value ${inr(r[2])}`}
+function calcSip(){const up=$("sK").value==="up",m=num("sM"),R=num("sR"),Y=num("sY"),st=up?num("sS"):0,e=$("sE");$("stW").hidden=!up;
+if(m<100||R<0||R>30||Y<1||Y>40||Y%1||st<0||st>50){e.hidden=false;e.textContent="Enter a monthly amount of at least ₹100, a return from 0% to 30%, whole years from 1 to 40, and a step-up from 0% to 50%.";return}e.hidden=true;
+const rows=sRows=sipSim(m,R,Y,st),L=rows[Y-1],mx=L[2]||1,X=y=>30+y/Y*280,Yy=v=>150-v/mx*130,ln=k=>"30,150 "+rows.map(r=>X(r[0])+","+Yy(r[k])).join(" ");
+$("sInv").textContent=inr(L[1]);$("sRet").textContent=inr(L[2]-L[1]);$("sFin").textContent=inr(L[2]);
+$("sC").innerHTML=`<polyline fill="none" stroke="var(--lilac2)" stroke-width="3" points="${ln(1)}"/><polyline fill="none" stroke="var(--blue)" stroke-width="3" points="${ln(2)}"/><g id="sMk"></g><text x="30" y="166">Year 0</text><text x="270" y="166">Year ${Y}</text><text x="34" y="10">${inr(mx)}</text><text x="170" y="10" style="fill:var(--blue)">Value</text><text x="215" y="10" style="fill:var(--lilac2)">Invested</text>`;
+const sl=$("sSl");sl.max=Y;if(sLast!==Y||+sl.value>Y)sl.value=Y;sLast=Y;sMark();
+$("sTb").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${inr(r[1])}</td><td>${inr(r[2]-r[1])}</td><td>${inr(r[2])}</td></tr>`).join("");
+const ds=[5,10,15,20,25,30].map(d=>[d,sipSim(m,R,d,st)[d-1]]),dm=ds[5][1][2]||1;
+$("sCm").innerHTML=ds.map(([d,r])=>`<tr><td>${d} years</td><td>${inr(r[1])}</td><td>${inr(r[2])}</td><td style="width:30%"><div class="bar"><i style="width:${r[2]/dm*100}%"></i></div></td></tr>`).join("")}
+["sM","sR","sY","sK","sS"].forEach(i=>$(i).oninput=calcSip);$("sSl").oninput=sMark;
+
+function calcGoal(){const T=num("gT"),Y=num("gY"),I=num("gI"),R=num("gR"),e=$("gE");
+if(T<1000||Y<1||Y>40||Y%1||I<0||I>15||R<0||R>30){e.hidden=false;e.textContent="Enter a goal of at least ₹1,000, whole years from 1 to 40, inflation from 0% to 15% and a return from 0% to 30%.";return}e.hidden=true;
+const F=T*Math.pow(1+I/100,Y),need=r=>F/sipSim(1,r,Y,0)[Y-1][2],M=need(R),inv=M*12*Y,r2=Math.max(0,R-4);
+$("gF").textContent=inr(F);$("gM").textContent=inr(M);$("gV").textContent=inr(inv);$("gG").textContent=inr(F-inv);
+$("gL").textContent=`If returns are only ${r2}% a year, you would need about ${inr(need(r2))} a month. Returns are not guaranteed, so treat this as a range, not a promise.`}
+["gT","gY","gI","gR"].forEach(i=>$(i).oninput=calcGoal);
+
+function calcFd(){const k=$("fK").value,A=num("fA"),R=num("fR"),Y=num("fY"),e=$("fE");$("fAl").textContent=k==="fd"?"Deposit amount (₹)":"Monthly deposit (₹)";
+if(A<100||R<0||R>15||Y<1||Y>30||Y%1){e.hidden=false;e.textContent="Enter an amount of at least ₹100, a rate from 0% to 15% and whole years from 1 to 30.";return}e.hidden=true;
+const q=R/400;let inv,mat=0;if(k==="fd"){inv=A;mat=A*Math.pow(1+q,4*Y)}else{const n=Y*12;inv=A*n;for(let j=1;j<=n;j++)mat+=A*Math.pow(1+q,4*(n-j+1)/12)}
+$("fI").textContent=inr(inv);$("fG").textContent=inr(mat-inv);$("fM").textContent=inr(mat)}
+["fK","fA","fR","fY"].forEach(i=>$(i).oninput=calcFd);
+function calcBg(){const I=num("gbI"),N=num("gbN"),W=num("gbW"),e=$("gbE");
+if(I<=0||N<0||W<0){e.hidden=false;e.textContent="Enter an income above ₹0 and spending of ₹0 or more.";$("gbO").innerHTML="";return}e.hidden=true;
+const S=I-N-W,rows=[["Needs",N,50],["Wants",W,30],["Savings and debt repayment",Math.max(0,S),20]];
+const msg=S<0?`Your spending is ${inr(-S)} more than your income. Look at wants first, then at needs you can reduce.`:S/I<.2?`You save ${(S/I*100).toFixed(0)}% of income, below the 20% guide. Try moving ${inr(I*.2-S)} a month from wants to savings.`:`You save ${(S/I*100).toFixed(0)}% of income, which meets the 20% guide. Keep it going and build an emergency fund first.`;
+$("gbO").innerHTML=rows.map(r=>{const p=r[1]/I*100;return `<div style="margin:8px 0 14px"><div class="stat" style="border:0;padding:0"><span><b>${r[0]}</b> · ${p.toFixed(0)}% (${inr(r[1])})</span><span>guide ${r[2]}% ≈ ${inr(I*r[2]/100)}</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`}).join("")+`<p class="note">${msg} This is a general guide, not personal advice.</p>`}
+["gbI","gbN","gbW"].forEach(i=>$(i).oninput=calcBg);
+
+const bad=(id,m)=>{const e=$(id);e.hidden=false;e.textContent=m};
+function calcGold(){const W=num("lW"),pu=+$("lPu").value,Pr=num("lPr"),L=num("lL"),A=num("lA"),R=num("lR"),M=Math.round(num("lM"));
+if(W<=0||Pr<=0||L<1||L>90||A<1000||R<0||R>36||M<1||M>60){bad("lE","Enter a weight and price above 0, LTV from 1% to 90%, a loan of at least ₹1,000, a rate up to 36% and 1 to 60 months.");return}$("lE").hidden=true;
+const V=W*pu/24*Pr,mx=V*L/100,E=emi(A,R,M),io=A*R/1200;
+$("lV").textContent=inr(V);$("lMx").textContent=inr(mx);$("lEm").textContent=inr(E);$("lTi").textContent=inr(E*M-A);$("lIo").textContent=inr(io);$("lBt").textContent=inr(io*M);
+$("lN").textContent=A>mx?`The loan you want is ${inr(A-mx)} above the maximum at ${L}% LTV. Pledge more gold or borrow less.`:`This loan is ${(A/V*100).toFixed(0)}% of your gold’s value. A lower share leaves more cushion if the gold price falls.`}
+["lW","lPu","lPr","lL","lA","lR","lM"].forEach(i=>$(i).oninput=calcGold);
+function prSim(P,m,E,k,X){let b=P,mo=0,it=0;while(b>0.5&&mo<1200){const i=b*m,pr=E-i;it+=i;if(pr<=0)break;b-=pr;mo++;if(mo===k)b=Math.max(0,b-X)}return[mo,it]}
+function calcPre(){const P=num("pP"),R=num("pR"),Y=num("pY"),X=num("pX"),K=Math.round(num("pK")),n=Y*12;
+if(P<1000||R<0||R>30||Y<1||Y>30||Y%1||X<0||X>=P||K<1||K>=n){bad("pErr","Enter a loan of at least ₹1,000, a rate up to 30%, whole years from 1 to 30, an extra amount below the loan and a month number inside the loan term.");return}$("pErr").hidden=true;
+const E=emi(P,R,n),m=R/1200,a=prSim(P,m,E,0,0),b=prSim(P,m,E,K,X),sv=a[0]-b[0];
+$("pEm").textContent=inr(E);$("pA").textContent=inr(a[1]);$("pB").textContent=inr(b[1]);$("pS").textContent=inr(a[1]-b[1]);$("pT").textContent=Math.floor(sv/12)+" years "+sv%12+" months"}
+["pP","pR","pY","pX","pK"].forEach(i=>$(i).oninput=calcPre);
+function calcRet(){const a=num("rA"),t=num("rT"),l=num("rL"),E=num("rE"),inf=num("rI"),pre=num("rR"),post=num("rP");
+if([a,t,l].some(v=>v%1)||a<18||t<=a||t-a>50||l<=t||l>110||E<=0||inf<0||inf>15||pre<0||pre>30||post<0||post>20){bad("rErr","Enter whole ages with your age 18 or more, retirement after today, and a plan-until age after retirement. Inflation up to 15%, returns up to 30% before and 20% after.");return}$("rErr").hidden=true;
+const y=t-a,F=E*12*Math.pow(1+inf/100,y),rr=(1+post/100)/(1+inf/100)-1,N=l-t,C=Math.abs(rr)<1e-9?F*N:F*(1-Math.pow(1+rr,-N))/rr,M=C/sipSim(1,pre,y,0)[y-1][2];
+$("rF").textContent=inr(F/12);$("rC").textContent=inr(C);$("rM").textContent=inr(M);$("rV").textContent=inr(M*12*y)}
+["rA","rT","rL","rE","rI","rR","rP"].forEach(i=>$(i).oninput=calcRet);
+function calcEf(){const X=num("mX"),k=+$("mM").value,S=num("mS"),P=num("mP");
+if(X<=0||S<0||P<0){bad("mErr","Enter spending above ₹0 and savings of ₹0 or more.");return}$("mErr").hidden=true;
+const T=X*k,g=Math.max(0,T-S);$("mT").textContent=inr(T);$("mG").textContent=inr(g);$("mBar").style.width=Math.min(100,S/T*100)+"%";
+$("mW").textContent=g===0?"Goal reached":P>0?Math.ceil(g/P)+" months":"Add a monthly saving"}
+["mX","mM","mS","mP"].forEach(i=>$(i).oninput=calcEf);
+
+/* Chatbot */
+const KB=[
+[["emi","equated"],"EMI stands for Equated Monthly Instalment: the fixed amount you pay your lender every month.\nStep 1: The bank takes your loan, rate and number of months.\nStep 2: Each month, interest is charged on what you still owe.\nStep 3: The rest of the EMI reduces the loan.\nTry the EMI page, or type: EMI for 5 lakh at 9% for 5 years."],
+[["simple interest","compound","compounding","difference"],"Simple interest is calculated only on the original amount: P × R × T ÷ 100. Compound interest is calculated on the amount plus interest already earned, so it grows faster. Example: ₹1,00,000 at 8% for 10 years gives ₹80,000 simple interest, but about ₹1,20,800 compounded quarterly."],
+[["credit score","cibil","score"],"A credit score is a 3-digit number (usually 300 to 900) showing how reliably you repay credit. 750+ is generally good. It is mainly shaped by on-time payments, how much of your limit you use, age of accounts, mix of credit and new applications."],
+[["improve","improve credit","improve my credit","increase credit","raise credit","improve score","increase my score","increase","raise","better score","build credit"],"To improve your credit profile:\n1. Pay every bill on time.\n2. Keep card use under about 30% of the limit.\n3. Avoid applying for many loans at once.\n4. Keep old accounts open.\n5. Check your report for errors and dispute them.\nImprovement takes months, not days."],
+[["annual fee","yearly fee"],"An annual fee is a yearly charge for keeping a credit card. Many cards waive it if you spend a set amount in the year. Sample: ₹1,000 + 18% GST = ₹1,180. Always check your card’s own terms."],
+[["late fee","late payment","penalty"],"A late payment charge applies if you miss the minimum due by the due date. It often depends on your bill size. Sample: ₹500 plus GST. Late payments can also hurt your credit score."],
+[["minimum due","minimum amount","min due"],"Minimum due is the smallest amount you must pay by the due date to avoid a late fee, often around 5% of the bill. The unpaid rest keeps attracting interest, so pay the full bill when you can."],
+[["interest charge","finance charge","revolving","interest on card"],"If you do not pay your full card bill, interest (often 3% to 3.5% a month) is charged on the unpaid amount, and you may lose the interest-free period. Try the sample bill on the Card charges page."],
+[["utilisation","utilization","credit limit"],"Credit utilisation is the share of your card limit you are using. Staying under about 30% is a healthy habit. Example: a ₹1,00,000 limit with ₹25,000 used is 25%."],
+[["fd vs sip","fd and sip","fd or sip","vs sip","difference between fd"],"FD: money is locked for a set time at a rate fixed when you open it, so the return is known and risk is low. Bank FDs are insured up to a limit per depositor per bank by DICGC (check the current limit).\nSIP: you invest regularly in market-linked funds. Returns are not fixed and can be negative, but over long periods they may be higher than FDs.\nFD suits safety and near-term goals. SIP suits long-term goals if you can accept ups and downs."],
+[["sip","systematic investment"],"Risk first: a SIP invests in market-linked funds, so value can fall and returns are not guaranteed.\nA SIP (Systematic Investment Plan) invests a fixed amount, say ₹1,000, every month in a mutual fund. You buy more units when prices are low and fewer when high.","Example (assumption, not a promise): ₹1,000 a month for 5 years at an assumed 12% a year is about ₹82,000 on ₹60,000 invested. Try the SIP page, or ask: invest ₹1,000 monthly for 5 years."],
+[["mutual fund","mutual funds","nav"],"Risk first: a mutual fund’s value moves with markets and you can lose money.\nA mutual fund pools money from many investors and a fund manager invests it in shares, bonds or both. SEBI regulates funds. Types: equity (higher risk), debt (lower risk, not risk-free) and hybrid (mix). Read the fund’s risk label first."],
+[["fixed deposit","fd"],"A Fixed Deposit (FD) keeps a lump sum with a bank for a chosen period at a fixed interest rate. Breaking it early usually costs a penalty and the interest is taxable. Rates differ by bank and change often, so check your bank’s website; I do not show live rates."],
+[["recurring deposit","rd"],"A Recurring Deposit (RD) lets you deposit a fixed amount every month for a set term at a fixed rate, then you get the total plus interest. It builds a saving habit with low risk."],
+[["savings account","saving account"],"A savings account holds money you can use anytime and pays modest interest on the balance. It suits daily money and emergency cash. Rates vary by bank and change, so check your bank."],
+[["bank interest","interest rates","repo"],"Bank rates move with RBI policy (the repo rate) and each bank’s own choices. I cannot show live rates, so check your bank’s website. Loan rates are usually higher than deposit rates."],
+[["stock","stocks","shares","share market"],"Risk first: share prices can fall sharply and you can lose part or all of your money.\nA share is a small ownership slice of a company. Prices move with company results and the market. Only use money you will not need soon, and spread risk instead of relying on one company."],
+[["bond","bonds"],"Risk first: issuers can fail to pay, and bond prices fall when interest rates rise.\nA bond is a loan to a government or company. They pay interest and return the amount at maturity. Government bonds are generally safer than company bonds."],
+[["risk","returns","risk and return"],"Higher possible returns usually come with higher risk. FDs: low risk, modest returns. Debt funds: moderate. Equity funds and stocks: higher possible returns but big ups and downs. Past returns do not guarantee future returns."],
+[["budget","budgeting"],"A simple guide is the 50/30/20 idea: about 50% of income for needs (rent, food, bills), 30% for wants and 20% for savings and debt repayment.\nSteps: 1) write your monthly income, 2) list fixed costs, 3) track spending for a month, 4) set aside savings first, 5) review each month."],
+[["emergency fund","emergency"],"An emergency fund is cash for surprises like job loss or medical bills. A common guide is 3 to 6 months of essential expenses, kept in a savings account or another place you can reach quickly. Build it before taking investment risk."],
+[["save money","saving money","expense","expenses","how to save"],"Ways to save: move savings out on salary day, track expenses, cut one recurring cost, wait 24 hours before big non-essential buys, and avoid carrying card balances."],
+[["financial planning","financial plan","goal"],"Financial planning steps: 1) set goals with an amount and date, 2) build an emergency fund, 3) get basic health and term insurance, 4) clear costly debt, 5) invest regularly for long goals. This is general education, not personal advice."],
+[["what is a loan","what is loan","personal loan","education loan","home loan","loan types","loans"],"Personal loan: no collateral, higher interest, quick approval. Education loan: for studies, often with a repayment break while you study (terms vary). Home loan: large amount, long tenure, secured by the house, usually a lower rate. Compare the rate, fees and total interest, not only the EMI."],
+[["why is my emi","emi so high","high emi"],"Your EMI is high because of a large loan, a high interest rate, a short tenure, or a mix.\nTo lower it: borrow less or pay a bigger down payment, compare lower rates, or choose a longer tenure (EMI falls but total interest rises). Change the numbers on the EMI page to see it."],
+[["prepay","prepayment","repay","repayment","foreclose"],"Part-prepaying a loan cuts the principal, so you pay less interest. Ask your lender about prepayment charges (rules differ by loan type) and whether you want a lower EMI or a shorter tenure."],
+[["rbi","reserve bank"],"The RBI (Reserve Bank of India) is India’s central bank. It issues currency, sets the repo rate and supervises banks to keep the system safe."],
+[["sebi"],"SEBI (Securities and Exchange Board of India) regulates the stock market and mutual funds and protects investors. Check that advisers and platforms are SEBI-registered."],
+[["upi"],"UPI (Unified Payments Interface) lets you send money instantly from your bank account through a phone app. Safety: you never need your UPI PIN to receive money. Never share your PIN or OTP."],
+[["gst"],"GST (Goods and Services Tax) is an indirect tax on goods and services, collected when you buy. The rate depends on the item. On credit cards, GST is charged on fees and interest (18% in the examples here)."],
+[["income tax","tax","itr"],"Income tax basics: you pay tax on income above certain limits, in slabs. India has a new and an old regime with different slabs and deductions. Rules change often, so check incometax.gov.in or ask a tax professional. I cannot give advice on your own return."],
+[["scheme","schemes","ppf","nps","sukanya","jan dhan","pension"],"Well-known government schemes include PPF (long-term savings), Sukanya Samriddhi Yojana (for a girl child), NPS and Atal Pension Yojana (retirement) and PM Jan Dhan (basic bank account). Rates and rules change, so confirm on official sites or at a bank or post office."],
+[["cash withdrawal","cash advance"],"Cash on a credit card is costly: a fee (often around 2.5% with a minimum, sample ₹500) plus interest from day one with no interest-free period. Try the simulator on the Card charges page."],
+[["joining fee"],"A joining fee is a one-time charge when you get a card, sometimes returned as reward points. Compare it with the annual fee and the benefits you will really use."],
+[["gst on card","gst on credit","gst on fees"],"GST (18% in the sample) is added on card fees and interest, not purchases. Example: a ₹500 late fee plus ₹665 interest is ₹1,165, GST is about ₹210, so you pay about ₹1,375."],
+[["hidden charge","hidden fee","hidden charges"],"Check a card’s fee table for: annual and joining fees, late fee, interest on unpaid balance, cash advance fee, foreign currency markup, over-limit fee, and GST on all of these."],
+[["mistake","mistakes"],"Common credit score mistakes: paying late, paying only the minimum, using most of your card limit, applying for many loans at once, closing your oldest card, and never checking your report for errors."],
+[["inflation"],"Inflation is the rise in prices over time, so the same money buys less later. If prices rise 6% a year, something costing ₹1,00,000 today costs about ₹1,79,000 in 10 years. Plan long goals with inflation in mind: try the Goal planner."],
+[["term insurance","term plan"],"Term insurance pays your family a fixed sum if you die during the policy term. It has no maturity payout, so premiums are low for the cover. It suits people with dependants. Compare the cover, claim settlement record and exclusions."],
+[["health insurance","mediclaim"],"Health insurance pays for hospital costs up to the sum insured. Check the waiting periods, room-rent limits, exclusions and the network hospitals. Buying early usually costs less."],
+[["debit card","credit vs debit","debit vs credit"],"A debit card spends your own bank balance at once. A credit card lets you spend the bank’s money and pay later: interest-free only if you pay the full bill by the due date, otherwise costly interest applies."],
+[["neft","rtgs","imps","net banking"],"NEFT, RTGS and IMPS move money between bank accounts. RTGS is for large amounts (minimum ₹2 lakh) and settles immediately. IMPS and UPI work instantly at any time. NEFT is for general transfers. Charges and limits vary by bank."],
+[["kyc"],"KYC (Know Your Customer) is the ID check banks and investment platforms do before opening an account. Use only official apps or branches for it, and never share OTPs or send your documents to strangers."],
+[["elss","tax saving","80c"],"ELSS is an equity mutual fund with a 3-year lock-in that has qualified for tax deduction under Section 80C in the old tax regime. It carries market risk. Rules change, so confirm on incometax.gov.in."],
+[["demat"],"A demat account holds your shares and other securities in electronic form, like a bank account for investments. You need one, with a trading account, to buy and sell shares. Choose a SEBI-registered broker."],
+[["cagr"],"CAGR is the average yearly growth rate of an investment over a period, smoothing out ups and downs. Example: ₹1,00,000 growing to ₹2,00,000 in 6 years is about 12.2% CAGR. It describes the past and does not predict the future."],
+[["gold loan","loan against gold"],"A gold loan lends you money against your gold, usually a share of its value (LTV). It is quick and has lower rates than personal loans, but the gold can be sold if you do not repay. Try the Gold loan page for EMI and interest-only options."],
+[["hello","hi","hey","namaste"],"Hello! I can explain savings, loans, SIPs, budgeting, credit cards and Indian finance basics, and do quick calculations. What would you like to know?"]];
+const SENS=/\b\d{4}\s?\d{4}\s?\d{4}\b|\b[A-Z]{5}\d{4}[A-Z]\b|\b(?:\d[ -]?){13,19}\b|\b(otp|cvv)\b.{0,12}\d{3,6}/i;
+let last=null;const hist=[],log=$("log");function say(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function parseEmi(q){if(!/emi|loan|instal/i.test(q))return null;const P=amt(q);if(!P)return null;
+const r=q.match(/(\d+(?:\.\d+)?)\s*%/),y=q.match(/(\d+(?:\.\d+)?)\s*(years?|yrs?|y)\b/i),mo=q.match(/(\d+)\s*months?/i);if(!r||!(y||mo)||P<1000)return null;const n=mo?+mo[1]:Math.round(y[1]*12),R=+r[1],E=emi(P,R,n);
+return `For a sample loan of ${inr(P)} at ${R}% for ${n} months:\nMonthly EMI: ${inr(E)}\nTotal interest: ${inr(E*n-P)}\nTotal repayment: ${inr(E*n)}\nThe EMI page shows the working step by step.`}
+function amt(q){let m,re=/(₹|rs\.?)?\s*(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|k)?(?![a-z])/gi,first=null;while((m=re.exec(q))){const u=(m[3]||"").toLowerCase();if(!u&&/^\s*(%|years?\b|yrs?\b|y\b|months?\b|mos?\b)/i.test(q.slice(re.lastIndex)))continue;let v=parseFloat(m[2].replace(/,/g,""));if(isNaN(v))continue;if(/^(lakh|lac)/.test(u))v*=1e5;else if(/^cr/.test(u))v*=1e7;else if(u==="k")v*=1e3;if(m[1]||u)return v;if(first===null)first=v}return first||0}
+function P0(q){return amt(q)}
+function parseSip(q){if(!/\bsip\b|invest/i.test(q)||/emi/i.test(q)||!/\bsip\b|month/i.test(q))return null;const m=P0(q),y=q.match(/(\d+)\s*(years?|yrs?|y)\b/i);if(!m||!y)return null;const r=q.match(/(\d+(?:\.\d+)?)\s*%/),R=r?+r[1]:12,Y=+y[1];if(Y<1||Y>40||m<100)return null;const a=sipSim(m,R,Y,0)[Y-1],lo=sipSim(m,Math.max(0,R-4),Y,0)[Y-1];
+return `SIP estimate (an assumption, not a promise): ${inr(m)} a month for ${Y} years at an assumed ${R}% a year.\nFact: you would invest ${inr(a[1])}.\nEstimate: it could grow to about ${inr(a[2])}, returns of about ${inr(a[2]-a[1])}.\nIf returns are lower, at ${Math.max(0,R-4)}% it could be about ${inr(lo[2])}.\nRisk: market-linked investments can lose value. Real returns are not guaranteed.`}
+function parseSC(q){if(!/simple|compound/i.test(q))return null;const P=P0(q),r=q.match(/(\d+(?:\.\d+)?)\s*%/),y=q.match(/(\d+(?:\.\d+)?)\s*(years?|yrs?|y)\b/i);if(!P||!r||!y)return null;const R=+r[1],T=+y[1],SI=P*R*T/100,CI=P*Math.pow(1+R/100,T)-P;return `On ${inr(P)} at ${R}% for ${T} years (yearly compounding):\nSimple interest: ${inr(SI)} (total ${inr(P+SI)})\nCompound interest: ${inr(CI)} (total ${inr(P+CI)})\nCompounding earns ${inr(CI-SI)} more because interest is earned on interest.`}
+function local(q){const x=parseSip(q)||parseSC(q)||parseEmi(q);if(x)return{reply:x};const s=" "+q.toLowerCase().replace(/[^a-z0-9₹% ]/g," ").replace(/\s+/g," ")+" ";let best=null,sc=0;KB.forEach(e=>{const c=e[0].reduce((t,w)=>t+(s.includes(w.length<4?" "+w+" ":w)?w.length:0),0);if(c>sc){sc=c;best=e}});if(sc){last=best;return{reply:best[1]}}if(last&&s.trim().split(" ").length<=6&&/example|more|detail|explain|simple|again|why|how|risk/.test(s))return{reply:last[2]||"Step by step: "+last[1]};return{escalate:true}}
+function escalate(){const d=say("I am not confident I can answer that correctly. A human support agent can help. I can make a sample ticket (no personal details needed).","b");const b=document.createElement("button");b.className="ghost";b.textContent="Create sample support ticket";b.style.marginTop="8px";b.onclick=()=>{b.remove();say("Sample ticket FX-"+Math.floor(1000+Math.random()*9000)+" created (demo only). In a real system a human agent would reply. Do not share Aadhaar, PAN, card numbers, CVV or OTPs with anyone.","b")};d.appendChild(document.createElement("br"));d.appendChild(b)}
+let busy=false;async function ask(q){q=q.trim();if(!q||busy)return;busy=true;try{await ask2(q)}finally{busy=false}}
+async function ask2(q){say(q,"u");$("ci").value="";
+if(SENS.test(q)){say("Please do not share personal or sensitive numbers such as Aadhaar, PAN, card numbers, CVV or OTP. I have not stored this. Ask your question without them.","b");return}
+const tp=say("…","b");tp.setAttribute("aria-hidden","true");let r=null;try{if(location.protocol==="file:")throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:hist}),signal:c.signal});clearTimeout(t);if(res.ok)r=await res.json()}catch(e){}
+if(!r||(!r.reply&&!r.escalate))r=local(q);else if(r.escalate){const l=local(q);if(l.reply)r=l}
+tp.remove();hist.push(["user",q]);if(r.reply){hist.push(["model",r.reply]);say(r.reply,"b")}else escalate();hist.splice(0,Math.max(0,hist.length-8))}
+$("clr").onclick=()=>{log.innerHTML="";hist.length=0;last=null;say("Chat cleared. What would you like to know?","b")};
+$("cf").onsubmit=e=>{e.preventDefault();ask($("ci").value)};
+$("chips").innerHTML=["What is SIP?","If I invest ₹1,000 monthly for 5 years, what could it grow to?","What is the difference between FD and SIP?","How can I manage my monthly budget?","Why is my EMI so high?","What is compound interest?","How do credit card interest charges work?"].map(t=>`<button class="ghost" type="button">${t}</button>`).join("");
+$("chips").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
+$("eh").textContent="Educational answers only. Not personalised financial advice.";
+say("Hi! I explain banking and finance in simple words. Pick a question below or type your own.","b");
+const TH=$("th");function setTheme(t){document.documentElement.dataset.theme=t;TH.textContent=t==="dark"?"Light mode":"Dark mode";try{localStorage.setItem("fx-theme",t)}catch(e){}}
+let stT=null;try{stT=localStorage.getItem("fx-theme")}catch(e){}
+setTheme(stT==="dark"||stT==="light"?stT:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+TH.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+document.querySelectorAll("input[type=number]").forEach(i=>i.inputMode="decimal");
+home();calcGoal();calcFd();calcBg();calcGold();calcPre();calcRet();calcEf();calcEmi();calcInt();calcSip();bill();route();
+</script>
+</body>
+</html>
